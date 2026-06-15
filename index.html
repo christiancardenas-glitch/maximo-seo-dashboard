@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maximo SEO Audit Dashboard 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="seo-dashboard-wrapper">
+        <!-- Header -->
+        <header class="seo-header">
+            <div class="header-content">
+                <h1>🔍 Maximo SEO Audit Dashboard</h1>
+                <h2>Comprehensive Page Analysis & Optimization Strategy</h2>
+                <p class="year-badge">2026 Audit</p>
+            </div>
+        </header>
+
+        <!-- Quick Stats -->
+        <section class="quick-stats-section">
+            <div class="stat-card primary">
+                <div class="stat-icon">📄</div>
+                <div class="stat-content">
+                    <h3>3</h3>
+                    <p>Pages Analyzed</p>
+                </div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-content">
+                    <h3>#1</h3>
+                    <p>Predictive Maintenance Ranking</p>
+                </div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-content">
+                    <h3>2</h3>
+                    <p>Pages Need Optimization</p>
+                </div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <h3>+30-50%</h3>
+                    <p>Expected Traffic Increase</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Navigation -->
+        <nav class="seo-tab-navigation">
+            <button class="seo-tab-btn active" data-tab="overview">📊 Overview</button>
+            <button class="seo-tab-btn" data-tab="apm">APM Analysis</button>
+            <button class="seo-tab-btn" data-tab="eam">EAM Analysis</button>
+            <button class="seo-tab-btn" data-tab="predictive">Predictive Maintenance</button>
+            <button class="seo-tab-btn" data-tab="keywords">🔑 Keywords</button>
+            <button class="seo-tab-btn" data-tab="roadmap">🗺️ Roadmap</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="seo-dashboard-main">
+            
+            <!-- OVERVIEW TAB -->
+            <section id="overview" class="seo-tab-content active">
+                <h2 class="section-title">SEO Audit Overview</h2>
+                
+                <!-- Page Status Cards -->
+                <div class="page-status-grid">
+                    <div class="page-card apm-card">
+                        <div class="page-header">
+                            <h3>Asset Performance Management (APM)</h3>
+                            <span class="status-badge warning">Needs Optimization</span>
+                        </div>
+                        <div class="page-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Current Ranking:</span>
+                                <span class="metric-value">#7 (Topics Page)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Target Keyword:</span>
+                                <span class="metric-value">asset performance management software</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Issue:</span>
+                                <span class="metric-value error">Product page not ranking</span>
+                            </div>
+                        </div>
+                        <div class="page-actions">
+                            <button class="action-btn" onclick="switchTab('apm')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="page-card eam-card">
+                        <div class="page-header">
+                            <h3>Enterprise Asset Management (EAM)</h3>
+                            <span class="status-badge warning">Needs Optimization</span>
+                        </div>
+                        <div class="page-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Current Ranking:</span>
+                                <span class="metric-value">Branded Keywords Only</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Target Keyword:</span>
+                                <span class="metric-value">enterprise asset management software</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Opportunity:</span>
+                                <span class="metric-value success">High-volume potential</span>
+                            </div>
+                        </div>
+                        <div class="page-actions">
+                            <button class="action-btn" onclick="switchTab('eam')">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="page-card predictive-card">
+                        <div class="page-header">
+                            <h3>Predictive Maintenance</h3>
+                            <span class="status-badge success">Performing Well</span>
+                        </div>
+                        <div class="page-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Current Ranking:</span>
+                                <span class="metric-value success">#1</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Target Keyword:</span>
+                                <span class="metric-value">predictive maintenance software</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Status:</span>
+                                <span class="metric-value success">Maintain & Expand</span>
+                            </div>
+                        </div>
+                        <div class="page-actions">
+                            <button class="action-btn" onclick="switchTab('predictive')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Page Performance Comparison</h3>
+                        <canvas id="pageComparisonChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Optimization Priority</h3>
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Key Recommendations -->
+                <div class="recommendations-section">
+                    <h3>🎯 Top Priority Actions</h3>
+                    <div class="recommendation-list">
+                        <div class="recommendation-item high">
+                            <span class="priority-badge">HIGH</span>
+                            <div class="rec-content">
+                                <h4>Fix APM Product Page Ranking</h4>
+                                <p>Update H1, meta description, and internal links to outrank topics page</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item high">
+                            <span class="priority-badge">HIGH</span>
+                            <div class="rec-content">
+                                <h4>Optimize EAM for Non-Branded Keywords</h4>
+                                <p>Add secondary keywords and case studies section</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item medium">
+                            <span class="priority-badge">MEDIUM</span>
+                            <div class="rec-content">
+                                <h4>Expand Predictive Maintenance Content</h4>
+                                <p>Add AI-focused section to capture emerging search traffic</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item medium">
+                            <span class="priority-badge">MEDIUM</span>
+                            <div class="rec-content">
+                                <h4>Strengthen Internal Linking</h4>
+                                <p>Create robust link network between all product pages</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- APM TAB -->
+            <section id="apm" class="seo-tab-content">
+                <h2 class="section-title">Asset Performance Management (APM) - Deep Dive</h2>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h3>🎯 Current Status</h3>
+                        <div class="status-details">
+                            <div class="status-item">
+                                <span class="label">Target Keyword:</span>
+                                <span class="value">asset performance management software</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="label">Current Ranking:</span>
+                                <span class="value warning">#7 (Topics Page)</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="label">Search Intent:</span>
+                                <span class="value">Mixed (Informational + Commercial)</span>
+                            </div>
+                            <div class="status-item error-highlight">
+                                <span class="label">⚠️ Issue:</span>
+                                <span class="value">Product page not ranking for primary keyword</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>🔑 Keyword Strategy</h3>
+                        <div class="keyword-list">
+                            <div class="keyword-item primary">
+                                <span class="keyword-badge">PRIMARY</span>
+                                <span>asset performance management software</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>APM software</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>Asset reliability</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>Condition monitoring software</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>Asset health monitoring</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>Maintenance optimization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-actions">
+                    <h3>✅ Optimization Actions</h3>
+                    <div class="action-grid">
+                        <div class="action-card">
+                            <h4>H1 Update</h4>
+                            <div class="before-after">
+                                <div class="before">
+                                    <span class="label">Current:</span>
+                                    <p>[Existing H1]</p>
+                                </div>
+                                <div class="arrow">→</div>
+                                <div class="after">
+                                    <span class="label">Recommended:</span>
+                                    <p><strong>Asset Performance Management (APM) Software</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>H2 Update</h4>
+                            <div class="before-after">
+                                <div class="before">
+                                    <span class="label">Current:</span>
+                                    <p>"What you can do"</p>
+                                </div>
+                                <div class="arrow">→</div>
+                                <div class="after">
+                                    <span class="label">Recommended:</span>
+                                    <p><strong>APM software features</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-card full-width">
+                            <h4>Meta Description</h4>
+                            <div class="meta-box">
+                                <p>Improve asset reliability and optimize maintenance with IBM Maximo APM, a leading asset performance management software solution. Reduce downtime and extend asset lifecycles. Learn more!</p>
+                                <span class="char-count">✓ 160-300 characters (optimal)</span>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>Internal Links to Add</h4>
+                            <ul class="link-list">
+                                <li>→ Field Service Management</li>
+                                <li>→ IT Asset Management</li>
+                                <li>→ Reliability Centered Maintenance</li>
+                                <li>→ Topics: Asset Performance Management</li>
+                            </ul>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>Fix Xfrag</h4>
+                            <div class="fix-note">
+                                <p>Update Related Solutions to link to APM product page instead of general asset management page</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EAM TAB -->
+            <section id="eam" class="seo-tab-content">
+                <h2 class="section-title">Enterprise Asset Management (EAM) - Deep Dive</h2>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h3>🎯 Current Status</h3>
+                        <div class="status-details">
+                            <div class="status-item">
+                                <span class="label">Target Keyword:</span>
+                                <span class="value">enterprise asset management software</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="label">Current Ranking:</span>
+                                <span class="value warning">Branded Keywords Only</span>
+                            </div>
+                            <div class="status-item success-highlight">
+                                <span class="label">🎯 Opportunity:</span>
+                                <span class="value">Significant potential for non-branded traffic</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>🔑 Keyword Strategy</h3>
+                        <div class="keyword-list">
+                            <div class="keyword-item primary">
+                                <span class="keyword-badge">PRIMARY</span>
+                                <span>enterprise asset management software</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>EAM software</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>Asset lifecycle management</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>Maintenance management software</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>Asset tracking</span>
+                            </div>
+                            <div class="keyword-item secondary">
+                                <span class="keyword-badge">SECONDARY</span>
+                                <span>CMMS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-actions">
+                    <h3>✅ Optimization Actions</h3>
+                    <div class="action-grid">
+                        <div class="action-card full-width">
+                            <h4>H1 Alternative</h4>
+                            <div class="recommendation-box">
+                                <p><strong>Enterprise Asset Management Software for Optimized Asset Performance</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="action-card full-width">
+                            <h4>Meta Description</h4>
+                            <div class="meta-box">
+                                <p>Optimize asset performance and extend lifecycles with IBM Maximo, a leading enterprise asset management software solution. Reduce downtime and costs with our advanced analytics. Learn more!</p>
+                                <span class="char-count">✓ 160-300 characters (optimal)</span>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>New Section to Add</h4>
+                            <div class="new-section-box">
+                                <h5>📚 Case Studies</h5>
+                                <p>Link to: /products/maximo/case-studies</p>
+                                <span class="note">Similar to APM page structure</span>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>Internal Links to Add</h4>
+                            <ul class="link-list">
+                                <li>→ Field Service Management</li>
+                                <li>→ IT Asset Management</li>
+                                <li>→ Predictive Maintenance</li>
+                                <li>→ Reliability Centered Maintenance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PREDICTIVE MAINTENANCE TAB -->
+            <section id="predictive" class="seo-tab-content">
+                <h2 class="section-title">Predictive Maintenance - Deep Dive</h2>
+                
+                <div class="success-banner">
+                    <span class="trophy">🏆</span>
+                    <div class="banner-content">
+                        <h3>Currently Ranking #1!</h3>
+                        <p>Strong performance - Focus on maintaining position and expanding reach</p>
+                    </div>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h3>🎯 Current Status</h3>
+                        <div class="status-details">
+                            <div class="status-item success-highlight">
+                                <span class="label">🏆 Ranking:</span>
+                                <span class="value">#1 for "predictive maintenance software"</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="label">Also Targeting:</span>
+                                <span class="value">predictive maintenance tools, solutions, platform</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="label">Strategy:</span>
+                                <span class="value success">Maintain & Expand</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>📊 Keyword Volumes</h3>
+                        <div class="volume-table">
+                            <div class="volume-row header">
+                                <span>Keyword</span>
+                                <span>US Vol</span>
+                                <span>Global Vol</span>
+                            </div>
+                            <div class="volume-row">
+                                <span>predictive maintenance software</span>
+                                <span>1,300</span>
+                                <span>3,400</span>
+                            </div>
+                            <div class="volume-row">
+                                <span>predictive maintenance solutions</span>
+                                <span>350</span>
+                                <span>1,300</span>
+                            </div>
+                            <div class="volume-row">
+                                <span>predictive maintenance tools</span>
+                                <span>350</span>
+                                <span>1,300</span>
+                            </div>
+                            <div class="volume-row">
+                                <span>predictive maintenance platform</span>
+                                <span>50</span>
+                                <span>250</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-actions">
+                    <h3>✅ Enhancement Actions</h3>
+                    <div class="action-grid">
+                        <div class="action-card full-width">
+                            <h4>H1 Update</h4>
+                            <div class="recommendation-box">
+                                <p><strong>Predictive maintenance software for increased asset uptime</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>Video Captions</h4>
+                            <div class="video-updates">
+                                <p>Add "Video:" prefix to all captions:</p>
+                                <ul>
+                                    <li>Video: IBM Maximo: the journey towards a reliable energy grid (2:19 min)</li>
+                                    <li>Video: Do you know what your assets are saying? (2:26 min)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>New AI Section</h4>
+                            <div class="new-section-box ai-section">
+                                <h5>🤖 Target: "ai software predictive maintenance"</h5>
+                                <p>Volume: 40/80</p>
+                                <ul>
+                                    <li>Machine Learning Algorithms</li>
+                                    <li>AI-Powered Predictions</li>
+                                    <li>Advanced Analytics</li>
+                                    <li>Real-time Insights</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>Secondary Keywords</h4>
+                            <div class="keyword-chips">
+                                <span class="chip">PdM software</span>
+                                <span class="chip">Predictive analytics</span>
+                                <span class="chip">Condition-based maintenance</span>
+                                <span class="chip">Asset monitoring</span>
+                                <span class="chip">Machine learning</span>
+                                <span class="chip">AI for maintenance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KEYWORDS TAB -->
+            <section id="keywords" class="seo-tab-content">
+                <h2 class="section-title">Keyword Analysis & Strategy</h2>
+                
+                <div class="keyword-overview">
+                    <div class="keyword-chart-container">
+                        <h3>Search Volume Distribution</h3>
+                        <canvas id="keywordVolumeChart"></canvas>
+                    </div>
+                    <div class="keyword-chart-container">
+                        <h3>Keyword Difficulty vs Opportunity</h3>
+                        <canvas id="keywordOpportunityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="keyword-tables">
+                    <div class="keyword-table-section">
+                        <h3>APM Keywords</h3>
+                        <table class="keyword-table">
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Type</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>asset performance management software</td>
+                                    <td><span class="type-badge primary">Primary</span></td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge warning">Optimize</span></td>
+                                </tr>
+                                <tr>
+                                    <td>APM software</td>
+                                    <td><span class="type-badge secondary">Secondary</span></td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge warning">Add</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Asset reliability</td>
+                                    <td><span class="type-badge secondary">Secondary</span></td>
+                                    <td><span class="priority-badge medium">Medium</span></td>
+                                    <td><span class="status-badge warning">Add</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="keyword-table-section">
+                        <h3>EAM Keywords</h3>
+                        <table class="keyword-table">
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Type</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>enterprise asset management software</td>
+                                    <td><span class="type-badge primary">Primary</span></td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge warning">Optimize</span></td>
+                                </tr>
+                                <tr>
+                                    <td>EAM software</td>
+                                    <td><span class="type-badge secondary">Secondary</span></td>
+                                    <td><span class="priority-badge high">High</span></td>
+                                    <td><span class="status-badge warning">Add</span></td>
+                                </tr>
+                                <tr>
+                                    <td>CMMS</td>
+                                    <td><span class="type-badge secondary">Secondary</span></td>
+                                    <td><span class="priority-badge medium">Medium</span></td>
+                                    <td><span class="status-badge warning">Add</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="keyword-table-section">
+                        <h3>Predictive Maintenance Keywords</h3>
+                        <table class="keyword-table">
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Type</th>
+                                    <th>US Volume</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>predictive maintenance software</td>
+                                    <td><span class="type-badge primary">Primary</span></td>
+                                    <td>1,300</td>
+                                    <td><span class="status-badge success">#1 Ranking</span></td>
+                                </tr>
+                                <tr>
+                                    <td>predictive maintenance solutions</td>
+                                    <td><span class="type-badge secondary">Secondary</span></td>
+                                    <td>350</td>
+                                    <td><span class="status-badge success">Targeting</span></td>
+                                </tr>
+                                <tr>
+                                    <td>ai software predictive maintenance</td>
+                                    <td><span class="type-badge secondary">Secondary</span></td>
+                                    <td>40</td>
+                                    <td><span class="status-badge info">Opportunity</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROADMAP TAB -->
+            <section id="roadmap" class="seo-tab-content">
+                <h2 class="section-title">Implementation Roadmap</h2>
+                
+                <div class="timeline-container">
+                    <div class="timeline-phase">
+                        <div class="phase-header phase-1">
+                            <h3>Phase 1: Quick Wins</h3>
+                            <span class="phase-duration">Weeks 1-2</span>
+                        </div>
+                        <div class="phase-content">
+                            <div class="task-item completed">
+                                <span class="task-check">✓</span>
+                                <span>Update H1 tags (all pages)</span>
+                            </div>
+                            <div class="task-item completed">
+                                <span class="task-check">✓</span>
+                                <span>Optimize meta descriptions</span>
+                            </div>
+                            <div class="task-item completed">
+                                <span class="task-check">✓</span>
+                                <span>Fix Xfrag links</span>
+                            </div>
+                            <div class="task-item completed">
+                                <span class="task-check">✓</span>
+                                <span>Add video captions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-phase">
+                        <div class="phase-header phase-2">
+                            <h3>Phase 2: Content Enhancement</h3>
+                            <span class="phase-duration">Weeks 3-4</span>
+                        </div>
+                        <div class="phase-content">
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Integrate secondary keywords</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Add internal links</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Create AI section (Predictive Maintenance)</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Add case studies section (EAM)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-phase">
+                        <div class="phase-header phase-3">
+                            <h3>Phase 3: Advanced Optimization</h3>
+                            <span class="phase-duration">Weeks 5-6</span>
+                        </div>
+                        <div class="phase-content">
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Industry-specific content</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Additional multimedia</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Performance monitoring setup</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>A/B testing implementation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-phase">
+                        <div class="phase-header phase-4">
+                            <h3>Phase 4: Monitor & Refine</h3>
+                            <span class="phase-duration">Ongoing</span>
+                        </div>
+                        <div class="phase-content">
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Track rankings weekly</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Analyze traffic monthly</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Adjust strategy based on data</span>
+                            </div>
+                            <div class="task-item">
+                                <span class="task-check">○</span>
+                                <span>Continuous improvement</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expected Outcomes -->
+                <div class="outcomes-section">
+                    <h3>📈 Expected Outcomes</h3>
+                    <div class="outcomes-grid">
+                        <div class="outcome-card">
+                            <div class="outcome-icon">📈</div>
+                            <h4>Organic Traffic</h4>
+                            <p class="outcome-value">+30-50%</p>
+                            <p class="outcome-timeframe">Within 6 months</p>
+                        </div>
+                        <div class="outcome-card">
+                            <div class="outcome-icon">🎯</div>
+                            <h4>Keyword Rankings</h4>
+                            <p class="outcome-value">Top 3</p>
+                            <p class="outcome-timeframe">Primary keywords</p>
+                        </div>
+                        <div class="outcome-card">
+                            <div class="outcome-icon">⏱️</div>
+                            <h4>Session Duration</h4>
+                            <p class="outcome-value">+20%</p>
+                            <p class="outcome-timeframe">Improved engagement</p>
+                        </div>
+                        <div class="outcome-card">
+                            <div class="outcome-icon">💰</div>
+                            <h4>Qualified Leads</h4>
+                            <p class="outcome-value">+15-20%</p>
+                            <p class="outcome-timeframe">Conversion improvement</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="seo-footer">
+            <p>Maximo SEO Audit Dashboard | 2026</p>
+            <p class="footer-note">Data-driven optimization strategy for maximum organic growth</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
